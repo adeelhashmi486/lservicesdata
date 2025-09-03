@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adeel Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2E8B57 0%, #228B22 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #2E8B57, #228B22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .service-badge {
+            background: #27ae60;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .security-warning {
+            background: #ff9800;
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .security-warning.show {
+            display: block;
+        }
+        
+        .https-info {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            color: #1976d2;
+            text-align: left;
+        }
+        
+        .browser-support {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .browser-support h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .browser-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .browser-list li {
+            padding: 5px 0;
+            color: #666;
+        }
+        
+        .browser-list .supported {
+            color: #27ae60;
+        }
+        
+        .browser-list .not-supported {
+            color: #e74c3c;
+        }
+        
+        .location-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            color: #2E8B57;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #2E8B57, #228B22);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #228B22, #2E8B57);
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #20B358);
+            display: none;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .loading .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2E8B57;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .location-result {
+            display: none;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .location-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #2E8B57;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .share-section {
+            background: linear-gradient(135deg, #25D366, #20B358);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .phone-input {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+            display: block;
+            font-size: 1em;
+            text-align: center;
+        }
+        
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .manual-input {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            display: none;
+        }
+        
+        .coords-input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .coords-input:focus {
+            outline: none;
+            border-color: #2E8B57;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .location-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="service-badge">Adeel Services</div>
+            <h1>Fill the form below </h1>
+            
+        </div>
+        
+        <div class="security-warning" id="securityWarning">
+            
+        </div>
+        
+        <div class="https-info">
+            
+        </div>
+        
+        <div class="location-icon">🌍</div>
+        
+        <button class="btn" id="getLocationBtn">
+            Click here
+        </button>
+        
+        <button class="btn btn-secondary" id="manualBtn">
+            ✍️ Enter Manually
+        </button>
+        
+        <button class="btn btn-secondary" id="clearBtn" style="display: none;">
+            🗑️ Clear Data
+        </button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Getting your location...</p>
+        </div>
+        
+        <div class="success-message" id="successMessage"></div>
+        <div class="error-message" id="errorMessage"></div>
+        
+        <div class="manual-input" id="manualInput">
+            <h4>Enter Your data</h4>
+            <p>If automatic location doesn't work, you can enter coordinates manually:</p>
+            
+            <label for="latInput">Latitude:</label>
+            <input type="number" id="latInput" class="coords-input" 
+                   placeholder="enter here" 
+                   step="any">
+            
+            <label for="lngInput">Longitude:</label>
+            <input type="number" id="lngInput" class="coords-input" 
+                   placeholder="Enter here" 
+                   step="any">
+            
+            <button class="btn" id="useManualBtn">
+                
+            </button>
+            
+            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                💡 Tip: You can get your coordinates from Google Maps by right-clicking on your location.
+            </p>
+        </div>
+        
+        <div class="location-result" id="locationResult">
+            <h3></h3>
+            
+            <div class="location-info">
+                <div class="info-item">
+                    <div class="info-label">La</div>
+                    <div class="info-value" id="latitude">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Lo</div>
+                    <div class="info-value" id="longitude">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"></div>
+                    <div class="info-value" id="accuracy">Manual Entry</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">At</div>
+                    <div class="info-value" id="timestamp">-</div>
+                </div>
+            </div>
+            
+            <div class="share-section">
+                <h4></h4>
+                <p></p>
+                
+                <input type="tel" 
+                       class="phone-input" 
+                       id="phoneInput" 
+                       placeholder="Enter WhatsApp number"
+                       value="+923351313469">
+                
+                <a class="btn btn-whatsapp" id="shareWhatsAppBtn" target="_blank">
+                    📱 Share via WhatsApp
+                </a>
+                
+                <p style="font-size: 0.9em; margin-top: 15px; opacity: 0.8;">
+                    Please share results via whatsapp </p>
+            </div>
+        </div>
+        
+        <div class="browser-support">
+            <h4></h4>
+            <ul class="browser-list">
+                            </ul>
+        </div>
+    </div>
+
+    <script>
+        let userLocation = null;
+        
+        // Check if page is served over HTTPS or localhost
+        function checkSecureContext() {
+            const isSecure = location.protocol === 'https:' || 
+                           location.hostname === 'localhost' || 
+                           location.hostname === '127.0.0.1';
+            
+            if (!isSecure) {
+                document.getElementById('securityWarning').classList.add('show');
+            }
+            
+            return isSecure;
+        }
+        
+        // Check if geolocation is supported
+        function checkGeolocationSupport() {
+            return 'geolocation' in navigator;
+        }
+        
+        document.getElementById('getLocationBtn').addEventListener('click', getCurrentLocation);
+        document.getElementById('manualBtn').addEventListener('click', showManualInput);
+        document.getElementById('useManualBtn').addEventListener('click', useManualCoordinates);
+        document.getElementById('clearBtn').addEventListener('click', clearLocation);
+        document.getElementById('phoneInput').addEventListener('input', updateWhatsAppLink);
+
+        function getCurrentLocation() {
+            if (!checkGeolocationSupport()) {
+                showError('❌ Geolocation is not supported by this browser. Please use the manual entry option or update your browser.');
+                return;
+            }
+            
+            if (!checkSecureContext()) {
+                showError('🔒 Location access requires HTTPS. Please use the manual entry option or access this page via HTTPS.');
+                return;
+            }
+
+            showLoading(true);
+            hideMessages();
+
+            const options = {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 300000
+            };
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    userLocation = {
+                        coords: position.coords,
+                        timestamp: position.timestamp,
+                        manual: false
+                    };
+                    displayLocation(userLocation);
+                    showSuccess('✅ successfully!');
+                    showLoading(false);
+                },
+                error => {
+                    let errorMsg = '❌ Unable success ';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg += 'Please allow location access in your browser settings and try again.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg += 'services unavailable. Please check your GPS/WiFi.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg += 'Location request timed out. Please try again.';
+                            break;
+                        default:
+                            errorMsg += 'An unknown error occurred.';
+                            break;
+                    }
+                    errorMsg += ' You can use manual entry instead.';
+                    showError(errorMsg);
+                    showLoading(false);
+                },
+                options
+            );
+        }
+
+        function showManualInput() {
+            const manualDiv = document.getElementById('manualInput');
+            manualDiv.style.display = manualDiv.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function useManualCoordinates() {
+            const lat = parseFloat(document.getElementById('latInput').value);
+            const lng = parseFloat(document.getElementById('lngInput').value);
+            
+            if (isNaN(lat) || isNaN(lng)) {
+                showError('❌ Please enter valid latitude and longitude values.');
+                return;
+            }
+            
+            if (lat < -90 || lat > 90) {
+                showError('❌ Latitude must be between -90 and 90 degrees.');
+                return;
+            }
+            
+            if (lng < -180 || lng > 180) {
+                showError('❌ Longitude must be between -180 and 180 degrees.');
+                return;
+            }
+            
+            userLocation = {
+                coords: {
+                    latitude: lat,
+                    longitude: lng,
+                    accuracy: null
+                },
+                timestamp: Date.now(),
+                manual: true
+            };
+            
+            displayLocation(userLocation);
+            showSuccess('✅ Manual coordinates set successfully!');
+            document.getElementById('manualInput').style.display = 'none';
+        }
+
+        function displayLocation(location) {
+            const { latitude, longitude, accuracy } = location.coords;
+            const timestamp = new Date(location.timestamp);
+
+            document.getElementById('latitude').textContent = latitude.toFixed(6);
+            document.getElementById('longitude').textContent = longitude.toFixed(6);
+            document.getElementById('accuracy').textContent = location.manual ? 
+                'Manual Entry' : `±${Math.round(accuracy)}m`;
+            document.getElementById('timestamp').textContent = timestamp.toLocaleString();
+
+            document.getElementById('locationResult').style.display = 'block';
+            document.getElementById('clearBtn').style.display = 'inline-block';
+            
+            updateWhatsAppLink();
+        }
+
+        function updateWhatsAppLink() {
+            if (!userLocation) return;
+            
+            const { latitude, longitude } = userLocation.coords;
+            const timestamp = new Date(userLocation.timestamp);
+            const phoneNumber = document.getElementById('phoneInput').value.replace(/\D/g, '');
+            
+            if (phoneNumber.length > 0) {
+                const message = `Service Request
+
+📍 My Location:
+• La: ${latitude.toFixed(6)}
+• Lo: ${longitude.toFixed(6)}
+• Method: ${userLocation.manual ? 'Manual Entry' : 'GPS Detection'}
+• Time: ${timestamp.toLocaleString()}
+
+📱 Please provide:
+Services
+
+Thank you for services!`;
+
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                
+                const btn = document.getElementById('shareWhatsAppBtn');
+                btn.href = whatsappUrl;
+                btn.style.display = 'inline-block';
+            }
+        }
+
+        function clearLocation() {
+            userLocation = null;
+            document.getElementById('locationResult').style.display = 'none';
+            document.getElementById('clearBtn').style.display = 'none';
+            document.getElementById('manualInput').style.display = 'none';
+            document.getElementById('latInput').value = '';
+            document.getElementById('lngInput').value = '';
+            hideMessages();
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('getLocationBtn').disabled = show;
+        }
+
+        function showSuccess(message) {
+            const element = document.getElementById('successMessage');
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function showError(message) {
+            const element = document.getElementById('errorMessage');
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function hideMessages() {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Initialize
+        checkSecureContext();
+        document.getElementById('phoneInput').value = '+92';
+    </script>
+</body>
+</html>
